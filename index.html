@@ -4,24 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Juwita Hakim — Personal Portfolio</title>
-    <!-- Google Fonts: Cormorant Garamond (Serif Elegan) & Plus Jakarta Sans (Clean Modern) -->
+    <!-- Google Fonts: Cinzel / Cormorant Garamond (Big Editorial Serif), Allura (Signature Script), & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <!-- Font Awesome untuk Ikon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <style>
         :root {
-            --bg-cream: #F7F5F0;
-            --bg-sand: #EFECE6;
-            --sage-dark: #4A665E;
-            --sage-medium: #6B877E;
-            --sage-light: #D5DFDA;
-            --text-dark: #2C3532;
-            --text-muted: #5F6D68;
+            --bg-cream: #F6EFEA;
+            --bg-cream-alt: #EFE4DC;
+            --espresso-dark: #2B1715;
+            --espresso-medium: #462623;
+            --rosewood: #9C7872;
+            --rose-gold-light: #D9C3BC;
+            --text-dark: #2B1715;
+            --text-muted: #6B534F;
             --white: #FFFFFF;
-            --border-subtle: rgba(74, 102, 94, 0.2);
+            --border-espresso: rgba(43, 23, 21, 0.2);
         }
 
         * {
@@ -38,42 +39,37 @@
             overflow-x: hidden;
         }
 
-        h1, h2, h3, .serif-font {
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 500;
-            color: var(--sage-dark);
-        }
-
         /* --- NAVIGATION BAR (MULTI-PAGE TABS) --- */
         header {
             position: sticky;
             top: 0;
             z-index: 1000;
-            background-color: rgba(247, 245, 240, 0.92);
+            background-color: rgba(246, 239, 234, 0.94);
             backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-subtle);
-            padding: 1.2rem 5%;
+            border-bottom: 1px solid var(--border-espresso);
+            padding: 1.1rem 6%;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        .logo {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.6rem;
+        .brand-label {
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--espresso-dark);
             font-weight: 600;
-            color: var(--sage-dark);
-            letter-spacing: 1px;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
 
         nav ul {
             list-style: none;
             display: flex;
-            gap: 1.8rem;
+            gap: 1.6rem;
             flex-wrap: wrap;
         }
 
@@ -81,175 +77,871 @@
             background: none;
             border: none;
             font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 0.85rem;
+            font-size: 0.78rem;
             text-transform: uppercase;
-            letter-spacing: 1.5px;
+            letter-spacing: 2px;
             color: var(--text-muted);
             cursor: pointer;
             padding: 6px 4px;
             position: relative;
-            transition: color 0.3s ease;
+            transition: all 0.3s ease;
         }
 
         nav button:hover,
         nav button.active {
-            color: var(--sage-dark);
+            color: var(--espresso-dark);
             font-weight: 600;
         }
 
         nav button.active::after {
-            content: '';
+            content: '✦';
             position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background-color: var(--sage-dark);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.65rem;
+            color: var(--espresso-dark);
         }
 
-        /* --- PAGE CONTAINER & TRANSITIONS --- */
+        /* --- PAGE SECTION TRANSITION --- */
         .page-section {
             display: none;
-            min-height: calc(100vh - 140px);
-            padding: 4rem 8%;
-            animation: fadeIn 0.5s ease forwards;
+            min-height: calc(100vh - 130px);
+            padding: 3.5rem 6%;
+            animation: pageFade 0.55s ease forwards;
         }
 
         .page-section.active {
             display: block;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(12px); }
+        @keyframes pageFade {
+            from { opacity: 0; transform: translateY(15px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .section-subtitle {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            color: var(--sage-medium);
-            margin-bottom: 0.5rem;
-            display: block;
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
         }
 
-        .section-title {
-            font-size: 3.2rem;
-            line-height: 1.1;
+        /* --- EDITORIAL TYPOGRAPHY & ORNAMENTS --- */
+        .top-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .big-editorial-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(3.5rem, 9.5vw, 8.2rem);
+            font-weight: 400;
+            line-height: 0.95;
+            letter-spacing: 4px;
+            color: var(--espresso-dark);
+            text-align: center;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 2;
             margin-bottom: 1.5rem;
         }
 
-        /* --- ARCH IMAGE FRAME (TERINSPIRASI GAMBAR REFERENSI) --- */
-        .arch-frame {
-            border-radius: 220px 220px 12px 12px;
-            overflow: hidden;
-            box-shadow: 0 15px 35px rgba(74, 102, 94, 0.12);
-            border: 6px solid var(--white);
-            background-color: var(--sage-light);
-        }
-
-        .arch-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.5s ease;
-        }
-
-        .arch-frame:hover img {
-            transform: scale(1.04);
-        }
-
-        /* --- HALAMAN 1: BERANDA (HOME) --- */
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 4rem;
+        .divider-ornament {
+            display: flex;
             align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
+            gap: 12px;
+            margin: 1rem 0 1.5rem;
+            color: var(--rosewood);
         }
 
-        .hero-title {
-            font-size: 4.5rem;
-            line-height: 1.05;
+        .divider-ornament::before,
+        .divider-ornament::after {
+            content: '';
+            height: 1px;
+            width: 55px;
+            background-color: var(--rosewood);
+        }
+
+        .signature-script {
+            font-family: 'Allura', cursive;
+            font-size: 3rem;
+            color: var(--rosewood);
+            line-height: 1.1;
+            margin-top: 1rem;
+        }
+
+        .section-heading-editorial {
+            font-family: 'Cinzel', serif;
+            font-size: 2.6rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--espresso-dark);
+            margin-bottom: 0.8rem;
+        }
+
+        /* --- BUTTONS --- */
+        .btn-espresso {
+            background-color: var(--espresso-dark);
+            color: var(--bg-cream);
+            border: 1px solid var(--espresso-dark);
+            padding: 0.85rem 2rem;
+            font-size: 0.78rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-espresso:hover {
+            background-color: transparent;
+            color: var(--espresso-dark);
+        }
+
+        .btn-outline-espresso {
+            background-color: transparent;
+            color: var(--espresso-dark);
+            border: 1px solid var(--espresso-dark);
+            padding: 0.85rem 2rem;
+            font-size: 0.78rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-espresso:hover {
+            background-color: var(--espresso-dark);
+            color: var(--bg-cream);
+        }
+
+        /* ========================================== */
+        /* LEMBARAN 1: BERANDA (BIG TYPOGRAPHY HERO)  */
+        /* ========================================== */
+        .hero-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 3.5rem;
+            align-items: center;
+            margin-top: -1rem;
+        }
+
+        .hero-role {
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: var(--espresso-dark);
+        }
+
+        .hero-bio-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.45rem;
+            line-height: 1.55;
+            color: var(--text-dark);
+            max-width: 490px;
             margin-bottom: 1.2rem;
         }
 
-        .hero-tagline {
-            font-size: 0.95rem;
+        .hero-location {
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: 0.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-portrait-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .circle-backdrop {
+            position: absolute;
+            width: 390px;
+            height: 390px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--rosewood) 0%, var(--espresso-dark) 100%);
+            z-index: 1;
+            box-shadow: 0 20px 50px rgba(43, 23, 21, 0.2);
+        }
+
+        .hero-portrait {
+            position: relative;
+            z-index: 2;
+            width: 340px;
+            height: 430px;
+            object-fit: cover;
+            border-radius: 180px 180px 12px 12px;
+            border: 5px solid var(--bg-cream);
+            box-shadow: 0 15px 35px rgba(43, 23, 21, 0.25);
+        }
+
+        /* ========================================== */
+        /* LEMBARAN 2: BIODATA DIRI (DARK ESPRESSO)   */
+        /* ========================================== */
+        .dark-editorial-band {
+            background-color: var(--espresso-dark);
+            color: var(--bg-cream);
+            padding: 4rem;
+            border-radius: 6px;
+            box-shadow: 0 20px 45px rgba(43, 23, 21, 0.18);
+        }
+
+        .dark-editorial-band h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--bg-cream);
+            font-size: 2.3rem;
+            letter-spacing: 4px;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .biodata-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-top: 2.8rem;
+        }
+
+        .bio-box {
+            background-color: rgba(246, 239, 234, 0.05);
+            border: 1px solid rgba(217, 195, 188, 0.25);
+            padding: 1.8rem;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .bio-box:hover {
+            transform: translateY(-5px);
+            background-color: rgba(246, 239, 234, 0.1);
+        }
+
+        .bio-box-title {
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
             letter-spacing: 2.5px;
             text-transform: uppercase;
-            color: var(--sage-medium);
-            margin-bottom: 1.8rem;
-            border-left: 2px solid var(--sage-dark);
-            padding-left: 1rem;
-        }
-
-        .hero-desc {
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            max-width: 540px;
-            margin-bottom: 2.2rem;
-        }
-
-        .btn-group {
+            color: var(--rose-gold-light);
+            margin-bottom: 0.5rem;
             display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
         }
 
-        .btn-primary {
-            background-color: var(--sage-dark);
+        .bio-box-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.55rem;
             color: var(--white);
-            padding: 0.9rem 2rem;
-            border: none;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
+            font-weight: 500;
         }
 
-        .btn-primary:hover {
-            background-color: #374E47;
-            transform: translateY(-2px);
-        }
-
-        .btn-outline {
-            background-color: transparent;
-            color: var(--sage-dark);
-            padding: 0.9rem 2rem;
-            border: 1px solid var(--sage-dark);
-            border-radius: 50px;
-            font-size: 0.85rem;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .btn-outline:hover {
-            background-color: var(--sage-light);
-        }
-
-        .hero-arch {
-            height: 480px;
-            max-width: 380px;
-            margin: 0 auto;
-        }
-
-        /* --- HALAMAN 2: TENTANG & BIODATA --- */
-        .about-container {
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .biodata-grid {
+        /* ========================================== */
+        /* LEMBARAN 3: PENDIDIKAN & PENGALAMAN KERJA  */
+        /* ========================================== */
+        .two-col-editorial {
             display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 2.5rem;
+            position: relative;
+        }
+
+        .two-col-editorial::before {
+            content: '✦';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--rosewood);
+            font-size: 1.2rem;
+            background: var(--bg-cream);
+            padding: 10px 0;
+        }
+
+        .col-header {
+            font-family: 'Cinzel', serif;
+            font-size: 1.25rem;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: var(--espresso-dark);
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-espresso);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .editorial-list-item {
+            display: flex;
+            gap: 1.3rem;
+            margin-bottom: 2rem;
+            align-items: flex-start;
+        }
+
+        .badge-circle {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            border-radius: 50%;
+            border: 1px solid var(--rosewood);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--espresso-dark);
+            font-size: 1.05rem;
+            background-color: var(--bg-cream-alt);
+        }
+
+        .editorial-list-item h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.05rem;
+            letter-spacing: 1.5px;
+            color: var(--espresso-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .editorial-list-item .sub-meta {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--rosewood);
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        .editorial-list-item p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        /* ========================================== */
+        /* LEMBARAN 4: KEAHLIAN & HOBI (GALLERY)      */
+        /* ========================================== */
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+
+        .work-card {
+            background-color: var(--espresso-dark);
+            color: var(--bg-cream);
+            padding: 1.2rem 1.2rem 2rem;
+            text-align: center;
+            transition: transform 0.35s ease;
+        }
+
+        .work-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .work-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            margin-bottom: 1.4rem;
+            border: 1px solid rgba(217, 195, 188, 0.2);
+        }
+
+        .work-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.15rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--white);
+            margin-bottom: 0.4rem;
+        }
+
+        .work-card .work-sub {
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--rose-gold-light);
+            display: block;
+            margin-bottom: 0.8rem;
+        }
+
+        .work-card p {
+            font-size: 0.86rem;
+            color: #D6C7C2;
+            padding: 0 0.5rem;
+        }
+
+        /* ========================================== */
+        /* LEMBARAN 5: KONTAK (LET'S CONNECT)         */
+        /* ========================================== */
+        .connect-panel {
+            background-color: var(--espresso-dark);
+            color: var(--bg-cream);
+            padding: 4rem;
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr 0.9fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .connect-photo-box {
+            position: relative;
+        }
+
+        .connect-photo-box img {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            border-radius: 160px 160px 8px 8px;
+            border: 3px solid var(--rosewood);
+        }
+
+        .connect-overlay-script {
+            font-family: 'Allura', cursive;
+            font-size: 3.3rem;
+            color: var(--rose-gold-light);
+            margin-top: -2.2rem;
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.6);
+        }
+
+        .connect-details h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: var(--white);
+            margin-bottom: 1.8rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+            text-decoration: none;
+            color: var(--bg-cream);
+            transition: color 0.3s ease;
+        }
+
+        .contact-item:hover {
+            color: var(--rose-gold-light);
+        }
+
+        .contact-icon-ring {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--rose-gold-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+        }
+
+        .quote-box {
+            border-left: 1px solid rgba(217, 195, 188, 0.35);
+            padding-left: 2rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.35rem;
+            color: var(--rose-gold-light);
+            line-height: 1.6;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 1.8rem 6%;
+            border-top: 1px solid var(--border-espresso);
+            font-size: 0.78rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 960px) {
+            .hero-layout,
+            .two-col-editorial,
+            .connect-panel {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            .two-col-editorial::before {
+                display: none;
+            }
+            .quote-box {
+                border-left: none;
+                border-top: 1px solid rgba(217, 195, 188, 0.35);
+                padding-left: 0;
+                padding-top: 1.5rem;
+            }
+            header {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            nav ul {
+                justify-content: center;
+                gap: 1rem;
+            }
+            .dark-editorial-band,
+            .connect-panel {
+                padding: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER & NAVIGASI MULTI-LEMBARAN -->
+    <header>
+        <div class="brand-label" onclick="openPage('home')">
+            <span>✦</span> JUWITA HAKIM
+        </div>
+        <nav>
+            <ul>
+                <li><button class="nav-btn active" data-target="home" onclick="openPage('home')">Lembaran 01: Beranda</button></li>
+                <li><button class="nav-btn" data-target="about" onclick="openPage('about')">Lembaran 02: Biodata</button></li>
+                <li><button class="nav-btn" data-target="journey" onclick="openPage('journey')">Lembaran 03: Pendidikan & Kerja</button></li>
+                <li><button class="nav-btn" data-target="skills" onclick="openPage('skills')">Lembaran 04: Keahlian & Hobi</button></li>
+                <li><button class="nav-btn" data-target="contact" onclick="openPage('contact')">Lembaran 05: Kontak</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ======================================================== -->
+    <!-- LEMBARAN 1: BERANDA (BIG TYPOGRAPHY EDITORIAL)           -->
+    <!-- ======================================================== -->
+    <section id="home" class="page-section active">
+        <div class="container">
+            <div class="top-meta">
+                <span>CREATIVE PERSONAL PORTFOLIO</span>
+                <span>✦</span>
+                <span style="text-align: right;">KEWIRAUSAHAAN &bull; FINANCE &amp; ADMIN</span>
+            </div>
+
+            <h1 class="big-editorial-title">PORTFOLIO</h1>
+
+            <div class="hero-layout">
+                <div>
+                    <div class="hero-role">MAHASISWI KEWIRAUSAHAAN &amp; FINANCE STAFF</div>
+                    <div class="divider-ornament"><span>✦</span></div>
+                    <p class="hero-bio-text">
+                        Saya <strong>Juwita Hakim</strong>, memadukan ketelitian administrasi keuangan di <em>Cafe Febi Space</em> dengan semangat kewirausahaan, kreativitas kuliner jajanan, seni menggambar, serta eksplorasi perjalanan.
+                    </p>
+                    <div class="signature-script">Juwita Hakim</div>
+                    <div class="hero-location">BERDOMISILI DI KARANG SEMBUNG, MATARAM</div>
+
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button class="btn-espresso" onclick="openPage('about')">Buka Lembaran Biodata &rarr;</button>
+                        <button class="btn-outline-espresso" onclick="openPage('contact')">Mari Terhubung</button>
+                    </div>
+                </div>
+
+                <div class="hero-portrait-wrapper">
+                    <div class="circle-backdrop"></div>
+                    <!-- Ganti link src gambar di bawah ini dengan file fotomu sendiri -->
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Potret Juwita Hakim" class="hero-portrait">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- LEMBARAN 2: BIODATA DIRI LENGKAP                         -->
+    <!-- ======================================================== -->
+    <section id="about" class="page-section">
+        <div class="container">
+            <div class="dark-editorial-band">
+                <div style="text-align: center; font-size: 0.75rem; letter-spacing: 3px; color: var(--rose-gold-light); margin-bottom: 0.5rem;">
+                    ✦ LEMBARAN 02 &mdash; IDENTITAS DIRI ✦
+                </div>
+                <h2>BIODATA PRIBADI</h2>
+                <p style="text-align: center; color: #D6C7C2; max-width: 650px; margin: 0 auto; font-size: 0.95rem;">
+                    Profil singkat mengenai latar belakang pribadi, domisili, serta aktivitas akademik dan profesional saya saat ini.
+                </p>
+
+                <div class="biodata-cards">
+                    <div class="bio-box">
+                        <div class="bio-box-title"><i class="fa-regular fa-id-card"></i> Nama Lengkap</div>
+                        <div class="bio-box-value">Juwita Hakim</div>
+                    </div>
+
+                    <div class="bio-box">
+                        <div class="bio-box-title"><i class="fa-regular fa-calendar"></i> Tanggal Lahir</div>
+                        <div class="bio-box-value">15 Juni 2006</div>
+                    </div>
+
+                    <div class="bio-box">
+                        <div class="bio-box-title"><i class="fa-solid fa-location-dot"></i> Tempat Tinggal</div>
+                        <div class="bio-box-value">Karang Sembung</div>
+                    </div>
+
+                    <div class="bio-box">
+                        <div class="bio-box-title"><i class="fa-solid fa-graduation-cap"></i> Pendidikan Saat Ini</div>
+                        <div class="bio-box-value">Semester 5 &mdash; Prodi Kewirausahaan, FEBI UIN Mataram</div>
+                    </div>
+
+                    <div class="bio-box">
+                        <div class="bio-box-title"><i class="fa-solid fa-briefcase"></i> Pekerjaan Aktif</div>
+                        <div class="bio-box-value">Finance &amp; Administrasi di Cafe Febi Space</div>
+                    </div>
+
+                    <div class="bio-box">
+                        <div class="bio-box-title"><i class="fa-solid fa-palette"></i> Hobi &amp; Minat</div>
+                        <div class="bio-box-value">Menggambar &amp; Traveling</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2.8rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                    <button class="btn-outline-espresso" style="border-color: var(--rose-gold-light); color: var(--bg-cream);" onclick="openPage('home')">&larr; Kembali ke Beranda</button>
+                    <button class="btn-espresso" style="background-color: var(--rosewood); border-color: var(--rosewood); color: var(--espresso-dark); font-weight: 600;" onclick="openPage('journey')">Lanjut ke Pendidikan &amp; Kerja &rarr;</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- LEMBARAN 3: PENDIDIKAN & PENGALAMAN KERJA                -->
+    <!-- ======================================================== -->
+    <section id="journey" class="page-section">
+        <div class="container">
+            <div style="text-align: center;">
+                <span style="font-size: 0.75rem; letter-spacing: 3px; color: var(--rosewood); text-transform: uppercase;">✦ Lembaran 03 ✦</span>
+                <h2 class="section-heading-editorial">Pendidikan &amp; Karier</h2>
+            </div>
+
+            <div class="two-col-editorial">
+                <!-- Kolom Kiri: Pendidikan -->
+                <div>
+                    <h3 class="col-header">Riwayat Pendidikan</h3>
+
+                    <div class="editorial-list-item">
+                        <div class="badge-circle"><i class="fa-solid fa-university"></i></div>
+                        <div>
+                            <span class="sub-meta">Saat Ini &bull; Semester 5</span>
+                            <h3>Universitas Islam Negeri Mataram</h3>
+                            <p>Program Studi Kewirausahaan &mdash; Fakultas Ekonomi dan Bisnis Islam (FEBI).</p>
+                        </div>
+                    </div>
+
+                    <div class="editorial-list-item">
+                        <div class="badge-circle"><i class="fa-solid fa-school"></i></div>
+                        <div>
+                            <span class="sub-meta">Sekolah Menengah Atas</span>
+                            <h3>SMA Negeri 8 Mataram</h3>
+                            <p>Menyelesaikan jenjang pendidikan menengah atas di Kota Mataram.</p>
+                        </div>
+                    </div>
+
+                    <div class="editorial-list-item">
+                        <div class="badge-circle"><i class="fa-solid fa-book-open"></i></div>
+                        <div>
+                            <span class="sub-meta">Sekolah Menengah Pertama</span>
+                            <h3>SMP Negeri 1 Kediri</h3>
+                            <p>Menempuh pendidikan menengah pertama di Kediri.</p>
+                        </div>
+                    </div>
+
+                    <div class="editorial-list-item">
+                        <div class="badge-circle"><i class="fa-solid fa-pencil"></i></div>
+                        <div>
+                            <span class="sub-meta">Sekolah Dasar</span>
+                            <h3>SD Negeri 3 Merembu</h3>
+                            <p>Menyelesaikan pendidikan dasar awal di Merembu.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Pekerjaan -->
+                <div>
+                    <h3 class="col-header">Pengalaman Kerja</h3>
+
+                    <div class="editorial-list-item">
+                        <div class="badge-circle"><i class="fa-solid fa-coins"></i></div>
+                        <div>
+                            <span class="sub-meta">Posisi Aktif Saat Ini</span>
+                            <h3>Finance &amp; Administrasi</h3>
+                            <p style="font-weight: 600; color: var(--espresso-dark); margin-bottom: 0.3rem;">Cafe Febi Space</p>
+                            <p>Mengelola pembukuan keuangan harian, pencatatan transaksi pemasukan dan pengeluaran, pengarsipan dokumen administrasi kafe, serta penyusunan laporan keuangan berkala.</p>
+                        </div>
+                    </div>
+
+                    <div class="editorial-list-item">
+                        <div class="badge-circle"><i class="fa-solid fa-store"></i></div>
+                        <div>
+                            <span class="sub-meta">Implementasi Studi Kewirausahaan</span>
+                            <h3>Kreator Kuliner &amp; Jajanan</h3>
+                            <p>Mengembangkan keterampilan produksi masakan dan aneka jajanan sebagai bentuk praktik langsung dari keilmuan kewirausahaan di FEBI UIN Mataram.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 2.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                <button class="btn-outline-espresso" onclick="openPage('about')">&larr; Lembaran Biodata</button>
+                <button class="btn-espresso" onclick="openPage('skills')">Lanjut ke Keahlian &amp; Hobi &rarr;</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- LEMBARAN 4: KEAHLIAN & HOBI (FEATURED SHOWCASE)          -->
+    <!-- ======================================================== -->
+    <section id="skills" class="page-section">
+        <div class="container">
+            <div style="text-align: center;">
+                <span style="font-size: 0.75rem; letter-spacing: 3px; color: var(--rosewood); text-transform: uppercase;">✦ Lembaran 04 &mdash; Featured Passion ✦</span>
+                <h2 class="section-heading-editorial">Keahlian &amp; Hobi</h2>
+            </div>
+
+            <div class="featured-grid">
+                <!-- Card 1: Memasak -->
+                <div class="work-card">
+                    <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80" alt="Memasak">
+                    <h3>Memasak</h3>
+                    <span class="work-sub">Culinary Skill &bull; 01</span>
+                    <p>Mengolah berbagai resep masakan dengan cita rasa khas, memperhatikan kebersihan, takaran bumbu, dan estetika penyajian.</p>
+                </div>
+
+                <!-- Card 2: Membuat Jajanan -->
+                <div class="work-card">
+                    <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=600&q=80" alt="Membuat Jajanan">
+                    <h3>Membuat Jajanan</h3>
+                    <span class="work-sub">Snack &amp; Pastry &bull; 02</span>
+                    <p>Meracik aneka jajanan kekinian maupun tradisional yang cocok dinikmati bersama teman maupun dikembangkan menjadi peluang usaha.</p>
+                </div>
+
+                <!-- Card 3: Menggambar -->
+                <div class="work-card">
+                    <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80" alt="Menggambar">
+                    <h3>Menggambar</h3>
+                    <span class="work-sub">Visual Hobby &bull; 03</span>
+                    <p>Menuangkan ide kreatif dan imajinasi ke dalam sketsa dan ilustrasi gambar sebagai sarana relaksasi dan ekspresi seni.</p>
+                </div>
+
+                <!-- Card 4: Traveling -->
+                <div class="work-card">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="Traveling">
+                    <h3>Traveling</h3>
+                    <span class="work-sub">Exploration Hobby &bull; 04</span>
+                    <p>Menjelajahi destinasi alam dan tempat-tempat baru untuk memperluas wawasan serta menemukan inspirasi segar.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 2.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                <button class="btn-outline-espresso" onclick="openPage('journey')">&larr; Lembaran Pendidikan &amp; Kerja</button>
+                <button class="btn-espresso" onclick="openPage('contact')">Lanjut ke Lembaran Kontak &rarr;</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- LEMBARAN 5: KONTAK & MEDIA SOSIAL (LET'S CONNECT)        -->
+    <!-- ======================================================== -->
+    <section id="contact" class="page-section">
+        <div class="container">
+            <div class="connect-panel">
+                <div class="connect-photo-box">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Juwita Hakim">
+                    <div class="connect-overlay-script">Let's Connect</div>
+                </div>
+
+                <div class="connect-details">
+                    <span style="font-size: 0.72rem; letter-spacing: 3px; color: var(--rose-gold-light); text-transform: uppercase;">✦ Lembaran 05 ✦</span>
+                    <h2>Mari Terhubung</h2>
+
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/6287894025230" target="_blank" class="contact-item">
+                        <div class="contact-icon-ring"><i class="fa-brands fa-whatsapp"></i></div>
+                        <div>
+                            <div style="font-size: 0.72rem; letter-spacing: 1.5px; color: var(--rose-gold-light); text-transform: uppercase;">WhatsApp</div>
+                            <div>0878-9402-5230</div>
+                        </div>
+                    </a>
+
+                    <!-- Instagram -->
+                    <a href="https://instagram.com/juwitaaa_aaaa" target="_blank" class="contact-item">
+                        <div class="contact-icon-ring"><i class="fa-brands fa-instagram"></i></div>
+                        <div>
+                            <div style="font-size: 0.72rem; letter-spacing: 1.5px; color: var(--rose-gold-light); text-transform: uppercase;">Instagram</div>
+                            <div>@juwitaaa_aaaa</div>
+                        </div>
+                    </a>
+
+                    <!-- TikTok -->
+                    <a href="https://www.tiktok.com/@taa.aa15" target="_blank" class="contact-item">
+                        <div class="contact-icon-ring"><i class="fa-brands fa-tiktok"></i></div>
+                        <div>
+                            <div style="font-size: 0.72rem; letter-spacing: 1.5px; color: var(--rose-gold-light); text-transform: uppercase;">TikTok</div>
+                            <div>@taa.aa15</div>
+                        </div>
+                    </a>
+
+                    <!-- Lokasi -->
+                    <div class="contact-item">
+                        <div class="contact-icon-ring"><i class="fa-solid fa-location-dot"></i></div>
+                        <div>
+                            <div style="font-size: 0.72rem; letter-spacing: 1.5px; color: var(--rose-gold-light); text-transform: uppercase;">Domisili</div>
+                            <div>Karang Sembung, Mataram</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quote-box">
+                    &ldquo;Kewirausahaan bukan sekadar tentang angka dan pencatatan, tetapi tentang meracik ide menjadi karya nyata yang bermanfaat.&rdquo;
+                    <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-style: normal; font-size: 0.75rem; letter-spacing: 2px; margin-top: 1rem; color: var(--white);">
+                        &mdash; JUWITA HAKIM
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; text-align: left;">
+                <button class="btn-outline-espresso" onclick="openPage('home')">&larr; Kembali ke Lembaran 01 (Beranda)</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        ✦ STRATEGY &bull; CREATIVITY &bull; ENTREPRENEURSHIP &bull; &copy; 2026 JUWITA HAKIM ✦
+    </footer>
+
+    <!-- JAVASCRIPT NAVIGASI MULTI-LEMBARAN -->
+    <script>
+        function openPage(pageId) {
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(sec => sec.classList.remove('active'));
+
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            const targetSection = document.getElementById(pageId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            const activeButton = document.querySelector(`.nav-btn[data-target="${pageId}"]`);
+            if (activeButton) {
+                activeButton.classList.add('active');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>
+   
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 1.5rem;
             margin-top: 2.5rem;
